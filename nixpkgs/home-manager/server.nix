@@ -41,6 +41,7 @@ in
 
     # File operations
     rsync
+    borgbackup
 
     # System utilities
     direnv
