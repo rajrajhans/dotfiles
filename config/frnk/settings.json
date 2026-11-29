@@ -41,5 +41,6 @@
         ]
       }
     ]
-  }
+  },
+  "globalHotkeyPlacement": "in-place"
 }
