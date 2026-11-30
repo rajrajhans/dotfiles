@@ -129,6 +129,21 @@ in
     run /bin/mkdir -p "${config.home.homeDirectory}/dotfiles/tmp"
   '';
 
+  # Some prebuilt tools link ffmpeg 8 at Homebrew's keg path and check that it exists
+  # before running. Serve that path from nix's ffmpeg_8-full instead of a brew install;
+  # the PATH ffmpeg stays ffmpeg_6-full (see home.packages). The keg links to a
+  # home.file entry so the store path stays a GC root of the current generation.
+  home.file.".local/share/ffmpeg8-keg".source = pkgs.symlinkJoin {
+    name = "ffmpeg8-keg";
+    paths = [ pkgs.ffmpeg_8-full.bin pkgs.ffmpeg_8-full.lib ];
+  };
+  home.activation.ffmpeg8Keg = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    keg=/opt/homebrew/opt/ffmpeg@8
+    if [ -d /opt/homebrew/opt ] && { [ -L "$keg" ] || [ ! -e "$keg" ]; }; then
+      run /bin/ln -sfn "${config.home.homeDirectory}/.local/share/ffmpeg8-keg" "$keg"
+    fi
+  '';
+
   # Firefox uses the cask install with auto-named profiles, so its proxy PAC can't be
   # managed via programs.firefox/home.file. Write user.js into every existing profile
   # so Firefox routes *.internal through the tailnet sidecar (see config/firefox/user.js).
