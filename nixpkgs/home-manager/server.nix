@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, tokmeter, ... }:
 
 let
   envUser = builtins.getEnv "USER";
@@ -61,6 +61,7 @@ in
     (pkgs.callPackage ../grok-build.nix { })
     (pkgs.callPackage ../invideo-cli.nix { })
     (pkgs.callPackage ../pi.nix { })
+    tokmeter
 
     # Media utilities
     yt-dlp

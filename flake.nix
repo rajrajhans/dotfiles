@@ -64,7 +64,10 @@
           overlays = [ gitstatusOverlay ];
         };
         modules = [ ./nixpkgs/home-manager/server.nix ];
-        extraSpecialArgs = { pkgsUnstable = inputs.nixpkgsUnstable.legacyPackages.x86_64-linux; };
+        extraSpecialArgs = {
+          pkgsUnstable = inputs.nixpkgsUnstable.legacyPackages.x86_64-linux;
+          tokmeter = inputs.tokmeter.packages.x86_64-linux.default;
+        };
       };
 
       # A dev box whose ~/.zshrc and direnvrc are owned by its own tooling:
