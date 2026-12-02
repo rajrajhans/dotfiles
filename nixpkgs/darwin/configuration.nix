@@ -76,8 +76,17 @@
         "184" = { enabled = false; };
         "260" = { enabled = false; };
       };
+      # No .DS_Store files on SMB/network shares (shared edit storage).
+      "com.apple.desktopservices".DSDontWriteNetworkStores = true;
     };
   };
+
+  # SMB client: skip packet signing, which throttles throughput to NAS/edit storage.
+  # Takes effect on the next mount (disconnect and reconnect existing shares).
+  environment.etc."nsmb.conf".text = ''
+    [default]
+    signing_required=no
+  '';
 
   # Global app hotkeys; each toggles: shows the app, or hides it when it's in front.
   # skhd needs Accessibility (System Settings > Privacy &
