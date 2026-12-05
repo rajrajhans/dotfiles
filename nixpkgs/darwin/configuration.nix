@@ -126,6 +126,7 @@
       "iterm2"
       "cursor"
       "t3-code"
+      "antigravity-cli"  # provides `agy`
       "sublime-text"
       "docker"
       "dbeaver-community"
